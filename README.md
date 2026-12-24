@@ -1,85 +1,129 @@
-# WatchDeck
+# WatchDeck（中文定制版）
 
-A local-first visual movie and TV series library for Obsidian. Search titles with posters, track your watchlist and rewatches, log reviews to your notes and Daily Notes, and keep everything stored as clean, portable Markdown files.
+一个本地优先的 Obsidian 私人电影库：海报墙浏览、中文笔记属性、在线搜索添加电影（豆瓣 + IMDb）、自动补全导演、私藏管理与右侧详情浮层。
 
-## Screenshots
+> 本项目基于 [fjordor-dev/watchdeck](https://github.com/fjordor-dev/watchdeck) 修改，保留 MIT 许可与原作者署名。当前版本 `0.9.0`，最低 Obsidian 版本 `1.5.0`。
 
-### Library
-![WatchDeck Library](pictures/1%20-%20library.png)
+## 界面预览
 
-### Find Title
-![WatchDeck Search](pictures/2%20-%20search.png)
+### 海报墙
 
-### Preview & Create Note
-![WatchDeck Preview](pictures/3%20-%20preview.png)
+![WatchDeck 海报墙](pictures/1%20-%20library.png)
 
-### Settings
-![WatchDeck Settings](pictures/4%20-%20settings.png)
+- 顶部显示影片总数与「全部 / 已看 / 想看 / 私藏」统计筛选。
+- 支持按片名、导演或年份搜索，按最近修改、年份或片名排序。
+- 右上角可切换海报网格与紧凑列表，并支持按导演筛选。
 
-## Features
+### 在线搜索与自动预填
 
-- **Visual Poster Grid & Compact List:** Browse movies and TV series with type and rating badges, filter by status, media type (Movie / TV Series), streaming service/format, or genre, and sort by recently changed, title, release year, or rating.
-- **Preview Before Creating:** Edit title, year, director, genre, status, format, rating, and inspect the exact filename and Markdown/YAML preview before creating a note.
-- **Zero-Config Online Search + Optional TMDB:** Search movies and TV series instantly using IMDb suggestions, iTunes, and TVMaze with no API key required—or supply your own optional TMDB v3 API key.
-- **Offline Posters & Full Offline Mode:** Download validated poster images (max 3 MiB) locally into your vault, or disable all network requests completely to work 100% offline.
-- **Annual Watch Goal:** Track watched titles for the current year and total watched runtime.
-- **Daily Note Mirroring:** Optionally log watched titles into today's Daily Note YAML properties and/or under a custom heading, automatically supporting nested date folders (e.g., `YYYY/MM/`).
-- **Custom Structure:** Supports Swedish or English schemas, custom filename templates, custom statuses, custom streaming services/formats, custom Markdown body templates, and JSON property remapping.
-- **Safe Metadata Refresh:** Updating missing posters or metadata never overwrites your personal ratings, status, dates, or written reviews.
-- **CSV Import:** Import watch history from Letterboxd or IMDb CSV exports without overwriting existing notes.
-- **Optional Desktop Video Archive Scan:** On desktop, optionally scan a local folder for video files (MKV, MP4, AVI, MOV) and launch them in your default media player.
+![WatchDeck 在线搜索](pictures/2%20-%20search.png)
 
-## Installation
+- 同时搜索豆瓣与 IMDb，只保留电影结果并自动去重。
+- 点击「选择」后自动填入片名、年份、导演和海报，并提示来源。
+- 可选择将海报下载到本地，或直接使用在线海报链接。
 
-### Manual Installation
-1. Download `main.js`, `manifest.json`, and `styles.css` from the latest [GitHub Release](../../releases).
-2. Create a folder at `<your-vault>/.obsidian/plugins/watchdeck/`.
-3. Copy the three files into that folder.
-4. Reload Obsidian and enable **WatchDeck** under **Settings -> Community plugins**.
+### 影片详情
 
-## Privacy, Networking & Upstream Limits
+![WatchDeck 电影笔记](pictures/4%20-%20note.png)
 
-WatchDeck is local-first and sends **no vault contents, personal reviews, ratings, or telemetry** to any external service. There is no background crawling, analytics, or advertising.
+- 每篇电影笔记使用统一的中文属性：片名、导演、年份、状态、私藏、观看日期、封面。
+- 打开笔记即可看到海报，正文只保留海报嵌入。
+- 私藏属性使用 Obsidian 原生勾选框，与插件内的方形私藏按钮保持一致。
+- 封面文件名与电影笔记同名，统一为 `片名 (年份).jpg`。
 
-Online features are user-initiated only and can be turned off completely via **Settings -> WatchDeck -> Core Setup -> Online search & remote posters**.
+## 功能
 
-| Destination | Purpose |
-| --- | --- |
-| `v3.sg.media-imdb.com` | User-initiated movie and TV series search suggestions (default) |
-| `m.media-amazon.com` | Poster previews and optional local poster downloads from IMDb results |
-| `itunes.apple.com` | Fallback movie metadata and poster lookups |
-| `api.tvmaze.com` | Fallback TV series metadata and poster lookups |
-| `api.themoviedb.org` / `image.tmdb.org` | Optional search and poster downloads only when a TMDB API key is configured |
+- **海报墙与紧凑列表**：按「全部 / 已看 / 想看 / 私藏」筛选，支持按导演筛选、搜索与多种排序。
+- **在线搜索**：同时搜索豆瓣与 IMDb，已有影片会标记为「已在库中」。
+- **豆瓣 Cookie（可选）**：填写后可降低豆瓣限流概率。请求仅发送给豆瓣域名，不会发送给 IMDb 或图片服务。
+- **自动补全导演**：选择豆瓣搜索结果后，自动从豆瓣移动端接口读取导演信息并填入表单。
+- **海报保存**：默认下载封面到本地并统一保存为 `.jpg`；无法下载时回退为在线图片地址。
+- **详情浮层**：右侧弹出、保留列表滚动位置，并支持拖动调宽。
+- **私藏按钮**：使用 Obsidian 待办同款的方形勾选框，新建页与详情页保持一致。
+- **统一笔记结构**：所有属性为中文，正文只保留海报；新建电影时自动按同一格式生成。
 
-- **Poster download protection:** Downloaded posters are verified against supported image signatures (JPEG, PNG, WebP, GIF) and capped at 3 MiB before saving.
-- **Desktop vs. Mobile:** Library management, online search, offline posters, CSV import, and Daily Note mirroring work on both desktop and mobile. Optional external video archive scanning and local playback are strictly guarded behind `Platform.isDesktopApp`.
+## 电影笔记结构
 
-## License & Attribution
+电影笔记位于设置中的「电影目录」（默认 `Artwork/Movie`），文件名为 `片名 (年份).md`；海报位于「海报目录」（默认 `附件/Posters`），文件名为 `片名 (年份).jpg`。
 
-Released under the [MIT License](LICENSE).
-
-**Inspiration:** The library layout and workflow were inspired by [Game Shelf](https://github.com/tetsuya-dev-jp/obsidian-game-shelf) by `tetsuya-dev-jp`. All code in WatchDeck is written from scratch for movies and TV series; no code was copied.
-
-WatchDeck is an independent community plugin and is not affiliated with Obsidian, IMDb, Apple/iTunes, TVMaze, or TMDB. Movie and TV metadata and poster artwork belong to their respective rights holders.
-
-## Support
-
-If you find WatchDeck useful, you can support its development here:
-
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/fjordor)
-
+```yaml
+---
+片名: 龙猫
+导演: 宫崎骏
+年份: 1988
+状态: 已看
+私藏: false
+观看日期: 2026-12-24
+封面: 龙猫 (1988).jpg
 ---
 
-## Part of the Deck Suite
+![[龙猫 (1988).jpg]]
+```
 
-A collection of local-first visual library and workflow plugins for Obsidian — vibe-coded with AI assistance.
+属性说明：
 
-- **[ReadDeck](https://github.com/fjordor-dev/readdeck)** — Visual book library & built-in EPUB reader
-- **[WatchDeck](https://github.com/fjordor-dev/watchdeck)** — Visual movie & TV series library
-- **[SpinDeck](https://github.com/fjordor-dev/spindeck)** — Visual music library & listening log
-- **[RecipeDeck](https://github.com/fjordor-dev/recipedeck)** — Visual recipe library & kitchen companion
-- **[PlantDeck](https://github.com/fjordor-dev/plantdeck)** — Visual indoor plant library & care tracker
-- **[GameDeck](https://github.com/fjordor-dev/gamedeck)** — Visual video game library & play log
-- **[CollectDeck](https://github.com/fjordor-dev/collectdeck)** — Local-first collection catalog & custom database
-- **[HealthDeck](https://github.com/fjordor-dev/healthdeck)** — Local-first personal health journal & medical log
-- **[ConfigDeck](https://github.com/fjordor-dev/configdeck)** — Plugin notes, profiles, secret scrubber, diffs & portable vault snapshots
+| 属性 | 说明 |
+| --- | --- |
+| `片名` | 电影名称 |
+| `导演` | 一位或多位导演，多位使用 ` / ` 分隔 |
+| `年份` | 上映年份 |
+| `状态` | `已看` 或 `想看` |
+| `私藏` | 是否加入私藏，布尔值 |
+| `观看日期` | `YYYY-MM-DD`，可为空 |
+| `封面` | 海报文件名或远程图片地址 |
+
+## 安装
+
+### 手动安装
+
+1. 下载 `main.js`、`manifest.json` 和 `styles.css`。
+2. 在库中创建目录 `<你的库>/.obsidian/plugins/watchdeck/`。
+3. 将上述三个文件复制到该目录。
+4. 重启或重新加载 Obsidian，在「设置 → 第三方插件」中启用 **WatchDeck**。
+
+### 设置项
+
+在「设置 → WatchDeck」中可配置：
+
+- 电影笔记目录
+- 海报目录
+- 豆瓣 Cookie（可选）
+- 详情侧栏宽度
+
+插件的本地设置保存在 `.obsidian/plugins/watchdeck/data.json`，该文件已加入 `.gitignore`，不会提交到仓库。
+
+## 隐私与网络
+
+WatchDeck 不使用遥测、统计或后台爬虫。只有在用户主动搜索或下载海报时才会发起网络请求：
+
+| 域名 | 用途 |
+| --- | --- |
+| `movie.douban.com` | 豆瓣电影搜索建议与搜索页面 |
+| `search.douban.com` | 豆瓣备用搜索通道 |
+| `m.douban.com` | 豆瓣导演信息补全 |
+| `img*.doubanio.com` | 豆瓣海报预览与下载（附带 Referer） |
+| `v3.sg.media-imdb.com` | IMDb 搜索建议 |
+| `m.media-amazon.com` | IMDb 海报预览与下载 |
+
+豆瓣请求带有 1.2 秒最小间隔、搜索结果缓存、接口冷却与降级机制；遇到 403/418/429 等限流响应时会暂停豆瓣请求并回退 IMDb。
+
+> **Cookie 安全提醒**：豆瓣 Cookie 以明文保存在本地 `data.json` 中。请不要公开该文件，也不要把包含 Cookie 的库同步到不受信任的位置；如 Cookie 泄露，请在豆瓣重新登录以使其失效。
+
+## 与上游原版的差异
+
+本版本针对个人中文电影库做了大幅精简与改造：
+
+- 全部界面与属性汉化为中文
+- 移除电视剧、评分、类型、标签、流媒体格式、年度目标、每日笔记同步、CSV 导入、本地视频扫描等功能
+- 移除 Notion 相关字段与入口
+- 新增豆瓣搜索、Cookie 限流保护、豆瓣导演自动补全与备用搜索通道
+- 新增海报统一 JPG、防盗链图片加载、详情浮层、侧栏拖拽调宽、自定义主题下拉框
+- 正文仅保留海报嵌入
+
+## 许可与署名
+
+基于 [fjordor-dev/watchdeck](https://github.com/fjordor-dev/watchdeck) 修改，遵循 [MIT License](LICENSE)。
+
+原插件布局与工作流灵感来自 [Game Shelf](https://github.com/tetsuya-dev-jp/obsidian-game-shelf)。
+
+WatchDeck 是独立社区插件，与 Obsidian、豆瓣、IMDb 无关联。电影元数据与海报版权归各自权利人所有。
