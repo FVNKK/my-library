@@ -111,19 +111,6 @@ My Library 不使用遥测、统计或后台爬虫。只有在用户主动搜索
 
 > **Cookie 安全提醒**：豆瓣 Cookie 以明文保存在本地 `data.json` 中。请不要公开该文件，也不要把包含 Cookie 的库同步到不受信任的位置；如 Cookie 泄露，请在豆瓣重新登录以使其失效。
 
-## 发布与 Release
-
-推送与 `manifest.json` 版本一致的标签（例如 `0.1.0`）后，GitHub Actions 会自动创建 Release，并上传标准插件文件：
-
-- `main.js`
-- `manifest.json`
-- `styles.css`
-
-```powershell
-git tag 0.1.0
-git push origin 0.1.0
-```
-
 ## 作者与上游项目
 
 - **当前项目**：My Library
