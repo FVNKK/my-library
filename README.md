@@ -113,18 +113,11 @@ My Library 不使用遥测、统计或后台爬虫。只有在用户主动搜索
 
 ## 发布与 Release
 
-当前版本的发布文件整理在 `release/` 目录：
+推送与 `manifest.json` 版本一致的标签（例如 `0.1.0`）后，GitHub Actions 会自动创建 Release，并上传标准插件文件：
 
-| 文件 | 说明 |
-| --- | --- |
-| `release/main.js` | 插件主程序 |
-| `release/manifest.json` | 插件清单（版本 `0.1.0`） |
-| `release/styles.css` | 插件样式 |
-| `release/My-Library-0.1.0.zip` | 可直接解压安装的完整插件包 |
-| `release/README.md` | 发布说明与安装方法 |
-| `release/SHA256SUMS.txt` | 发布文件校验值 |
-
-推送与 `manifest.json` 版本一致的标签（例如 `0.1.0`）后，GitHub Actions 会自动创建 Release，并上传 `main.js`、`manifest.json`、`styles.css` 以及 `My-Library-<版本>.zip`。
+- `main.js`
+- `manifest.json`
+- `styles.css`
 
 ```powershell
 git tag 0.1.0
