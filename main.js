@@ -1201,12 +1201,32 @@ class MyLibraryView extends ItemView {
       cls: "fs-search",
       attr: { type: "text", placeholder: "搜索片名、导演或年份…", value: this.searchQuery }
     });
-    inp.oninput = (e) => {
-      this.searchQuery = e.target.value;
-      if (typeof Platform !== "undefined" && Platform.isMobileApp) return;
+    let isComposing = false;
+    let skipNextInput = false;
+    const rerenderSearch = () => {
+      if (this.creating) return;
       this.render();
       const el = this.containerEl.querySelector(".fs-search");
-      if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+      if (el) {
+        el.focus();
+        const len = el.value.length;
+        try { el.setSelectionRange(len, len); } catch (e) {}
+      }
+    };
+    inp.addEventListener("compositionstart", () => { isComposing = true; });
+    inp.addEventListener("compositionend", (e) => {
+      isComposing = false;
+      skipNextInput = true;
+      window.setTimeout(() => { skipNextInput = false; }, 0);
+      this.searchQuery = e.target.value;
+      if (typeof Platform !== "undefined" && Platform.isMobileApp) return;
+      rerenderSearch();
+    });
+    inp.oninput = (e) => {
+      this.searchQuery = e.target.value;
+      if (isComposing || e.isComposing || skipNextInput) return;
+      if (typeof Platform !== "undefined" && Platform.isMobileApp) return;
+      rerenderSearch();
     };
 
     createFsDropdown(controls, {
