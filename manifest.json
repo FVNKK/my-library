@@ -1,11 +1,10 @@
 {
-  "id": "watchdeck",
-  "name": "WatchDeck",
-  "version": "0.9.0",
+  "id": "my-library",
+  "name": "My Library",
+  "version": "0.1.0",
   "minAppVersion": "1.5.0",
-  "description": "本地优先的私人电影库：在线搜索添加电影（豆瓣 Cookie 可选、限流保护与 IMDb 回退），管理观看状态、私藏片单、观看日期与海报墙。",
-  "author": "fjordor-dev",
+  "description": "本地优先的私人电影库（My Library）：基于 fjordor-dev/watchdeck 修改的中文版，支持豆瓣/IMDb 在线搜索、私藏片单、观看日期与海报墙。",
+  "author": "FVNKK",
   "isDesktopOnly": false,
-  "authorUrl": "https://github.com/fjordor-dev",
-  "fundingUrl": "https://buymeacoffee.com/fjordor"
+  "authorUrl": "https://github.com/FVNKK"
 }

@@ -198,25 +198,25 @@ body.theme-light .fs-dropdown-menu { box-shadow: var(--shadow-s, 0 8px 24px rgba
 }
 
 /* === ANDROID KEYBOARD & LAYOUT FIX (MOBILE ONLY) === */
-body.is-mobile .workspace-leaf-content[data-type="watchdeck-view"] .view-content.deck-mobile-content {
+body.is-mobile .workspace-leaf-content[data-type="my-library-view"] .view-content.my-library-mobile-content {
   padding-left: 0;
   padding-right: 0;
   padding-bottom: 0;
   overflow: hidden;
 }
-body.is-mobile .workspace-leaf-content[data-type="watchdeck-view"] .view-content .fs-root.deck-kb-open {
+body.is-mobile .workspace-leaf-content[data-type="my-library-view"] .view-content .fs-root.my-library-kb-open {
   position: fixed;
   left: 0;
   right: 0;
   z-index: 25;
 }
-body.is-mobile .workspace-leaf-content[data-type="watchdeck-view"] .fs-root.deck-kb-open .fs-main,
-body.is-mobile .workspace-leaf-content[data-type="watchdeck-view"] .fs-root.deck-kb-open .fs-sidebar {
+body.is-mobile .workspace-leaf-content[data-type="my-library-view"] .fs-root.my-library-kb-open .fs-main,
+body.is-mobile .workspace-leaf-content[data-type="my-library-view"] .fs-root.my-library-kb-open .fs-sidebar {
   padding-bottom: 36px;
 }
-body.is-mobile .workspace-leaf-content[data-type="watchdeck-view"] .fs-root input,
-body.is-mobile .workspace-leaf-content[data-type="watchdeck-view"] .fs-root textarea,
-body.is-mobile .workspace-leaf-content[data-type="watchdeck-view"] .fs-root select {
+body.is-mobile .workspace-leaf-content[data-type="my-library-view"] .fs-root input,
+body.is-mobile .workspace-leaf-content[data-type="my-library-view"] .fs-root textarea,
+body.is-mobile .workspace-leaf-content[data-type="my-library-view"] .fs-root select {
   font-size: 16px;
   min-height: 40px;
 }

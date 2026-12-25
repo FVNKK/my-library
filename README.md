@@ -1,14 +1,16 @@
-# WatchDeck（中文定制版）
+# My Library
 
 一个本地优先的 Obsidian 私人电影库：海报墙浏览、中文笔记属性、在线搜索添加电影（豆瓣 + IMDb）、自动补全导演、私藏管理与右侧详情浮层。
 
-> 本项目基于 [fjordor-dev/watchdeck](https://github.com/fjordor-dev/watchdeck) 修改，保留 MIT 许可与原作者署名。当前版本 `0.9.0`，最低 Obsidian 版本 `1.5.0`。
+> 当前版本 `0.1.0`，最低 Obsidian 版本 `1.5.0`。
+>
+> 作者：**FVNKK** · 上游项目：[fjordor-dev/watchdeck](https://github.com/fjordor-dev/watchdeck)
 
 ## 界面预览
 
 ### 海报墙
 
-![WatchDeck 海报墙](pictures/1%20-%20library.png)
+![My Library 海报墙](pictures/1%20-%20library.png)
 
 - 顶部显示影片总数与「全部 / 已看 / 想看 / 私藏」统计筛选。
 - 支持按片名、导演或年份搜索，按最近修改、年份或片名排序。
@@ -16,7 +18,7 @@
 
 ### 在线搜索与自动预填
 
-![WatchDeck 在线搜索](pictures/2%20-%20search.png)
+![My Library 在线搜索](pictures/2%20-%20search.png)
 
 - 同时搜索豆瓣与 IMDb，只保留电影结果并自动去重。
 - 点击「选择」后自动填入片名、年份、导演和海报，并提示来源。
@@ -24,7 +26,7 @@
 
 ### 影片详情
 
-![WatchDeck 电影笔记](pictures/3%20-%20note.png)
+![My Library 电影笔记](pictures/3%20-%20note.png)
 
 - 每篇电影笔记使用统一的中文属性：片名、导演、年份、状态、私藏、观看日期、封面。
 - 打开笔记即可看到海报，正文只保留海报嵌入。
@@ -77,24 +79,24 @@
 ### 手动安装
 
 1. 下载 `main.js`、`manifest.json` 和 `styles.css`。
-2. 在库中创建目录 `<你的库>/.obsidian/plugins/watchdeck/`。
+2. 在库中创建目录 `<你的库>/.obsidian/plugins/my-library/`。
 3. 将上述三个文件复制到该目录。
-4. 重启或重新加载 Obsidian，在「设置 → 第三方插件」中启用 **WatchDeck**。
+4. 重启或重新加载 Obsidian，在「设置 → 第三方插件」中启用 **My Library**。
 
 ### 设置项
 
-在「设置 → WatchDeck」中可配置：
+在「设置 → My Library」中可配置：
 
 - 电影笔记目录
 - 海报目录
 - 豆瓣 Cookie（可选）
 - 详情侧栏宽度
 
-插件的本地设置保存在 `.obsidian/plugins/watchdeck/data.json`，该文件已加入 `.gitignore`，不会提交到仓库。
+插件的本地设置保存在 `.obsidian/plugins/my-library/data.json`，该文件已加入 `.gitignore`，不会提交到仓库。
 
 ## 隐私与网络
 
-WatchDeck 不使用遥测、统计或后台爬虫。只有在用户主动搜索或下载海报时才会发起网络请求：
+My Library 不使用遥测、统计或后台爬虫。只有在用户主动搜索或下载海报时才会发起网络请求：
 
 | 域名 | 用途 |
 | --- | --- |
@@ -109,6 +111,14 @@ WatchDeck 不使用遥测、统计或后台爬虫。只有在用户主动搜索�
 
 > **Cookie 安全提醒**：豆瓣 Cookie 以明文保存在本地 `data.json` 中。请不要公开该文件，也不要把包含 Cookie 的库同步到不受信任的位置；如 Cookie 泄露，请在豆瓣重新登录以使其失效。
 
+## 作者与上游项目
+
+- **当前项目**：My Library
+- **作者**：FVNKK（[https://github.com/FVNKK](https://github.com/FVNKK)）
+- **上游项目**：[fjordor-dev/watchdeck](https://github.com/fjordor-dev/watchdeck)
+
+本版本基于上游 WatchDeck 修改，遵循 [MIT License](LICENSE)，并保留原作者署名与许可声明。原插件布局与工作流灵感来自 [Game Shelf](https://github.com/tetsuya-dev-jp/obsidian-game-shelf)。
+
 ## 与上游原版的差异
 
 本版本针对个人中文电影库做了大幅精简与改造：
@@ -120,10 +130,8 @@ WatchDeck 不使用遥测、统计或后台爬虫。只有在用户主动搜索�
 - 新增海报统一 JPG、防盗链图片加载、详情浮层、侧栏拖拽调宽、自定义主题下拉框
 - 正文仅保留海报嵌入
 
-## 许可与署名
+## 许可
+
+My Library 是独立社区插件，与 Obsidian、豆瓣、IMDb 无关联。电影元数据与海报版权归各自权利人所有。
 
 基于 [fjordor-dev/watchdeck](https://github.com/fjordor-dev/watchdeck) 修改，遵循 [MIT License](LICENSE)。
-
-原插件布局与工作流灵感来自 [Game Shelf](https://github.com/tetsuya-dev-jp/obsidian-game-shelf)。
-
-WatchDeck 是独立社区插件，与 Obsidian、豆瓣、IMDb 无关联。电影元数据与海报版权归各自权利人所有。

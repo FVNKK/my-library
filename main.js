@@ -1,6 +1,6 @@
 const { Plugin, ItemView, PluginSettingTab, Setting, Notice, Platform, requestUrl } = require("obsidian");
 
-const VIEW_TYPE_WATCHDECK = "watchdeck-view";
+const VIEW_TYPE_MY_LIBRARY = "my-library-view";
 const DEFAULT_FILMS_FOLDER = "Artwork/Movie";
 const DEFAULT_COVERS_FOLDER = "附件/Posters";
 const DEFAULT_SIDEBAR_WIDTH = 384;
@@ -733,7 +733,7 @@ async function ensureVaultFolder(app, folderPath) {
   }
 }
 
-class WatchDeckSettingTab extends PluginSettingTab {
+class MyLibrarySettingTab extends PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.plugin = plugin;
@@ -742,10 +742,10 @@ class WatchDeckSettingTab extends PluginSettingTab {
   display() {
     const { containerEl } = this;
     containerEl.empty();
-    new Setting(containerEl).setName("WatchDeck").setHeading();
+    new Setting(containerEl).setName("My Library").setHeading();
     containerEl.createDiv({
       cls: "fs-settings-hint",
-      text: "WatchDeck 只管理电影笔记的 7 个中文属性：片名、导演、年份、状态（已看 / 想看）、私藏、观看日期和封面。支持在线搜索电影并一键预填新建表单。"
+      text: "My Library 只管理电影笔记的 7 个中文属性：片名、导演、年份、状态（已看 / 想看）、私藏、观看日期和封面。支持在线搜索电影并一键预填新建表单。"
     });
 
     const datalistId = "fs-vault-folders-list";
@@ -809,7 +809,7 @@ class WatchDeckSettingTab extends PluginSettingTab {
   }
 }
 
-class WatchDeckView extends ItemView {
+class MyLibraryView extends ItemView {
   constructor(leaf, plugin) {
     super(leaf);
     this.plugin = plugin;
@@ -829,14 +829,14 @@ class WatchDeckView extends ItemView {
     this.onlineLoadedQuery = "";
   }
 
-  getViewType() { return VIEW_TYPE_WATCHDECK; }
-  getDisplayText() { return "WatchDeck"; }
+  getViewType() { return VIEW_TYPE_MY_LIBRARY; }
+  getDisplayText() { return "My Library"; }
   getIcon() { return "film"; }
 
-  _initDeckMobileFix() {
-    if (this._deckMobileInit || !this.contentEl) return;
-    this._deckMobileInit = true;
-    this.contentEl.addClass("deck-mobile-content");
+  _initMyLibraryMobileFix() {
+    if (this._myLibraryMobileInit || !this.contentEl) return;
+    this._myLibraryMobileInit = true;
+    this.contentEl.addClass("my-library-mobile-content");
     if (typeof Platform === "undefined" || !Platform.isMobileApp) return;
 
     const applyBox = () => {
@@ -851,11 +851,11 @@ class WatchDeckView extends ItemView {
         const vv = window.visualViewport;
         const vh = vv ? (vv.height + vv.offsetTop) : window.innerHeight;
         const avail = Math.max(200, Math.floor(vh - top));
-        root.addClass("deck-kb-open");
+        root.addClass("my-library-kb-open");
         root.style.top = top + "px";
         root.style.height = avail + "px";
       } else {
-        root.removeClass("deck-kb-open");
+        root.removeClass("my-library-kb-open");
         root.style.top = "";
         root.style.height = "";
       }
@@ -898,7 +898,7 @@ class WatchDeckView extends ItemView {
   }
 
   async onOpen() {
-    this._initDeckMobileFix();
+    this._initMyLibraryMobileFix();
     this.render();
     this._renderTimer = null;
     this.registerEvent(this.app.metadataCache.on("changed", () => {
@@ -1133,7 +1133,7 @@ class WatchDeckView extends ItemView {
     const topbar = root.createDiv({ cls: "fs-topbar" });
     const brand = topbar.createDiv({ cls: "fs-brand" });
     brand.createDiv({ cls: "fs-logo", text: "🎬" });
-    brand.createSpan({ text: "WatchDeck" });
+    brand.createSpan({ text: "My Library" });
     topbar.createDiv({ cls: "fs-topbar-sub", text: "本地优先的私人电影库" });
     const workspace = root.createDiv({ cls: "fs-workspace" });
     const main = workspace.createDiv({ cls: "fs-main" });
@@ -1598,7 +1598,7 @@ class WatchDeckView extends ItemView {
       const finalBuilt = finalCover !== draft.cover ? this.buildFilmNoteData({ ...draft, cover: finalCover }) : built;
       await ensureVaultFolder(this.app, finalBuilt.folderPath);
       const file = await this.app.vault.create(finalBuilt.filePath, finalBuilt.content);
-      new Notice(`已添加到 WatchDeck：${title}`);
+      new Notice(`已添加到 My Library：${title}`);
       this.creating = false;
       this.draft = null;
       this.onlineQuery = "";
@@ -1613,12 +1613,12 @@ class WatchDeckView extends ItemView {
   }
 }
 
-module.exports = class WatchDeckPlugin extends Plugin {
+module.exports = class MyLibraryPlugin extends Plugin {
   async onload() {
     await this.loadSettings();
-    this.registerView(VIEW_TYPE_WATCHDECK, (leaf) => new WatchDeckView(leaf, this));
-    this.addSettingTab(new WatchDeckSettingTab(this.app, this));
-    this.addRibbonIcon("film", "打开 WatchDeck", () => this.activateView());
+    this.registerView(VIEW_TYPE_MY_LIBRARY, (leaf) => new MyLibraryView(leaf, this));
+    this.addSettingTab(new MyLibrarySettingTab(this.app, this));
+    this.addRibbonIcon("film", "打开 My Library", () => this.activateView());
     this.addCommand({ id: "open-library", name: "打开观影库", callback: () => this.activateView() });
   }
 
@@ -1637,10 +1637,10 @@ module.exports = class WatchDeckPlugin extends Plugin {
   }
 
   async activateView() {
-    const leaves = this.app.workspace.getLeavesOfType(VIEW_TYPE_WATCHDECK);
+    const leaves = this.app.workspace.getLeavesOfType(VIEW_TYPE_MY_LIBRARY);
     if (leaves.length > 0) { this.app.workspace.revealLeaf(leaves[0]); return; }
     const leaf = this.app.workspace.getLeaf("tab");
-    await leaf.setViewState({ type: VIEW_TYPE_WATCHDECK, active: true });
+    await leaf.setViewState({ type: VIEW_TYPE_MY_LIBRARY, active: true });
     this.app.workspace.revealLeaf(leaf);
   }
 };
